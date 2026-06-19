@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركتك - الحلول الاحترافية للأعمال</title>
+    <!-- خطوط Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ===== إعدادات عامة ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f4f6f9;
+            color: #1a1a2e;
+            line-height: 1.7;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== القائمة العلوية ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 15px 0;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: #0f3460;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            padding: 10px 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: #e94560;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #ffffff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #e94560;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #e94560;
+        }
+
+        /* زر القائمة للجوال */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* ===== قسم الترحيب (Hero) ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(15, 52, 96, 0.92), rgba(15, 52, 96, 0.75)),
+                url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1600') center/cover no-repeat fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .hero-content .badge {
+            display: inline-block;
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            color: #e94560;
+            padding: 8px 25px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content h1 {
+            font-size: 55px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content h1 span {
+            color: #e94560;
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        .hero-content .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn-primary {
+            background: #e94560;
+            color: #ffffff;
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: #c73652;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(233, 69, 96, 0.5);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+        }
+
+        .btn-outline:hover {
+            background: #ffffff;
+            color: #0f3460;
+            transform: translateY(-3px);
+        }
+
+        .btn-secondary {
+            background: #0f3460;
+            color: #ffffff;
+            box-shadow: 0 8px 30px rgba(15, 52, 96, 0.3);
+        }
+
+        .btn-secondary:hover {
+            background: #1a4a7a;
+            transform: translateY(-3px);
+        }
+
+        /* ===== العناوين العامة ===== */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title .subtitle {
+            color: #e94560;
+            font-weight: 500;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .section-title h2 {
+            font-size: 40px;
+            font-weight: 800;
+            color: #0f3460;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 60px;
+            height: 4px;
+            background: #e94560;
+            border-radius: 3px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 18px;
+            margin-top: 20px;
+        }
+
+        /* ===== قسم من نحن ===== */
+        .about {
+            padding: 100px 0;
+            background: #ffffff;
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-content h3 {
+            font-size: 32px;
+            color: #0f3460;
+            margin-bottom: 15px;
+        }
+
+        .about-content p {
+            color: #666;
+            font-size: 17px;
+            margin-bottom: 20px;
+        }
+
+        .about-content .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .about-content .stat-item {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .about-content .stat-item .number {
+            font-size: 32px;
+            font-weight: 800;
+            color: #e94560;
+        }
+
+        .about-content .stat-item .label {
+            font-size: 14px;
+            color: #888;
+            font-weight: 500;
+        }
+
+        /* ===== قسم الخدمات ===== */
+        .services {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.4s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.03);
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            border-bottom-color: #e94560;
+        }
+
+        .service-card .icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(233, 69, 96, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: #e94560;
+        }
+
+        .service-card h4 {
+            font-size: 22px;
+            color: #0f3460;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 15px;
+        }
+
+        /* ===== قسم أعمالنا ===== */
+        .portfolio {
+            padding: 100px 0;
+            background: #ffffff;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 280px;
+            cursor: pointer;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .portfolio-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 52, 96, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.4s;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .portfolio-item:hover .overlay {
+            opacity: 1;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-item .overlay h4 {
+            color: #ffffff;
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+
+        .portfolio-item .overlay p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+
+        /* ===== قسم آراء العملاء ===== */
+        .testimonials {
+            padding: 100px 0;
+            background: #0f3460;
+        }
+
+        .testimonials .section-title h2 {
+            color: #ffffff;
+        }
+
+        .testimonials .section-title p {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .testimonials .section-title .subtitle {
+            color: #e94560;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.06);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: 0.3s;
+        }
+
+        .testimonial-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-card .stars {
+            color: #f5c842;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .testimonial-card blockquote {
+            color: #e0e0e0;
+            font-size: 16px;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card .client {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .testimonial-card .client img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #e94560;
+        }
+
+        .testimonial-card .client .name {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .testimonial-card .client .role {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* ===== قسم التواصل ===== */
+        .contact {
+            padding: 100px 0;
+            background: #ffffff;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            color: #0f3460;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .contact-info .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .contact-info .info-item i {
+            width: 45px;
+            height: 45px;
+            background: #e94560;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 18px;
+        }
+
+        .contact-info .info-item span {
+            color: #333;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Tajawal', sans-serif;
+            transition: 0.3s;
+            background: #f8f9fa;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            outline: none;
+            border-color: #e94560;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(233, 69, 96, 0.12);
+        }
+
+        .contact-form textarea {
+            height: 140px;
+            resize: vertical;
+        }
+
+        /* ===== التذييل ===== */
+        .footer {
+            background: #0f3460;
+            color: #ffffff;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .footer .social-links a {
+            color: #ffffff;
+            font-size: 20px;
+            transition: 0.3s;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .footer .social-links a:hover {
+            background: #e94560;
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        .footer p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 15px;
+        }
+
+        .footer p span {
+            color: #e94560;
+        }
+
+        /* ===== استجابة للجوال ===== */
+        @media (max-width: 992px) {
+            .about-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background: #0f3460;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 25px;
+                transition: 0.4s;
+                padding: 40px;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .hero-content h1 {
+                font-size: 32px;
+            }
+
+            .hero-content p {
+                font-size: 16px;
+            }
+
+            .hero-content .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                padding: 14px 35px;
+                font-size: 16px;
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .section-title h2 {
+                font-size: 30px;
+            }
+
+            .about-content .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-content .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== القائمة العلوية ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="#" class="logo">شركة<span>تميز</span></a>
+            <button class="menu-toggle" id="menuToggle" aria-label="القائمة">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#portfolio">أعمالنا</a></li>
+                <li><a href="#testimonials">آراء العملاء</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== قسم الترحيب ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="badge">🚀 شريكك الموثوق في النجاح</div>
+            <h1>نحول الأفكار إلى <span>واقع ملموس</span></h1>
+            <p>نقدم حلولاً مبتكرة ومتكاملة لتنمية أعمالك وزيادة أرباحك. مع فريقنا المحترف، نجعل النجاح هدفاً وليس حلماً.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">اكتشف خدماتنا</a>
+                <a href="#contact" class="btn btn-outline">تواصل معنا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم من نحن ===== -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <div class="subtitle">من نحن</div>
+                <h2>قصتنا مع النجاح</h2>
+                <p>نؤمن بأن التميز يبدأ من الفكرة الصحيحة والتنفيذ الاحترافي</p>
+            </div>
+            <div class="about-wrapper">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600" alt="فريق العمل">
+                </div>
+                <div class="about-content">
+                    <h3>نحن هنا لنصنع الفارق</h3>
+                    <p>شركة تميز هي إحدى الشركات الرائدة في مجال تقديم الحلول المتكاملة للأعمال. منذ تأسيسنا ونحن نعمل على تقديم خدمات عالية الجودة لعملائنا في مختلف القطاعات.</p>
+                    <p>نعتمد على فريق من الخبراء والمتخصصين في مجالات متعددة لضمان تحقيق أفضل النتائج لعملائنا الكرام.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <div class="number">+150</div>
+                            <div class="label">عميل سعيد</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">+320</div>
+                            <div class="label">مشروع منجز</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="number">+15</div>
+                            <div class="label">جائزة حصلنا عليها</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم الخدمات ===== -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <div class="subtitle">خدماتنا</div>
+                <h2>ما الذي نقدمه لك؟</h2>
+                <p>نقدم مجموعة متكاملة من الخدمات لتلبية احتياجات عملك</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="icon"><i class="fas fa-laptop-code"></i></div>
+                    <h4>تصميم وتطوير المواقع</h4>
+                    <p>مواقع احترافية، متجاوبة مع جميع الشاشات، وسريعة التحميل لجذب العملاء.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon"><i class="fas fa-bullhorn"></i></div>
+                    <h4>التسويق الرقمي</h4>
+                    <p>استراتيجيات تسويق مبتكرة لزيادة ظهورك ووصولك إلى جمهورك المستهدف.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h4>تطوير تطبيقات الجوال</h4>
+                    <p>تطبيقات أندرويد وiOS بتجربة مستخدم مميزة تلبي احتياجات عملائك.</p>
+                </div>
+                <div class="service-card">
+                    <div class="icon"><i class="fas fa-chart-line"></i></div>
+                    <h4>استشارات الأعمال</h4>
+                    <p>استشارات مهنية تساعدك في التخطيط الاستراتيجي وتطوير أداء شركتك.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم أعمالنا ===== -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <div class="subtitle">أعمالنا</div>
+                <h2>نفخر بما نقدمه</h2>
+                <p>نماذج من مشاريعنا التي تعكس جودة عملنا واحترافيته</p>
+            </div>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600" alt="مشروع 1">
+                    <div class="overlay">
+                        <h4>منصة تجارة إلكترونية</h4>
+                        <p>تصميم متجر إلكتروني متكامل لعملاء في السعودية</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600" alt="مشروع 2">
+                    <div class="overlay">
+                        <h4>نظام إدارة شركة</h4>
+                        <p>تطوير نظام ERP متكامل لإدارة الموارد البشرية</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600" alt="مشروع 3">
+                    <div class="overlay">
+                        <h4>تطبيق تعليمي</h4>
+                        <p>تطبيق جوال لمنصة تعليمية تفاعلية لأكثر من 5000 طالب</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم آراء العملاء ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <div class="subtitle">آراء العملاء</div>
+                <h2>ماذا يقولون عنا؟</h2>
+                <p>كلمات من قلب عملائنا تثق بجودة خدماتنا</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>"فريق محترف ومتميز. تعاملوا مع مشروعنا باحترافية عالية وتمكنوا من تنفيذه في وقت قياسي."</blockquote>
+                    <div class="client">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="عميل">
+                        <div>
+                            <div class="name">أحمد السعيد</div>
+                            <div class="role">مدير شركة النخبة</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>"التزامهم بالمواعيد ودقة العمل جعلتنا نتعامل معهم في أكثر من مشروع. أنصح الجميع بهم."</blockquote>
+                    <div class="client">
+                        <img src="https://randomuser.me/api/portraits/women/33.jpg" alt="عميلة">
+                        <div>
+                            <div class="name">ليلى محمد</div>
+                            <div class="role">مالكة مؤسسة إبداع</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <blockquote>"أفضل شركة تعاملت معها في مجال التسويق الرقمي. زادت مبيعاتنا بنسبة 70% خلال 3 أشهر."</blockquote>
+                    <div class="client">
+                        <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="عميل">
+                        <div>
+                            <div class="name">خالد العتيبي</div>
+                            <div class="role">رئيس مجلس إدارة مجموعة المستقبل</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== قسم التواصل ===== -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <div class="subtitle">تواصل معنا</div>
+                <h2>هل لديك استفسار؟</h2>
+                <p>فريقنا جاهز للإجابة على جميع استفساراتكم وتقديم العروض المناسبة</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>نحن هنا لخدمتك</h3>
+                    <p>تواصل معنا عبر أي من القنوات التالية وسنرد عليك في أقرب وقت ممكن.</p>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>الرياض - المملكة العربية السعودية</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span>+966 12 345 6789</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@tamayuz.com</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>الأحد - الخميس: 9 صباحاً - 6 مساءً</span>
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" placeholder="الاسم الكامل" required>
+                    <input type="email" placeholder="البريد الإلكتروني" required>
+                    <input type="tel" placeholder="رقم الجوال">
+                    <select required>
+                        <option value="">اختر نوع الخدمة</option>
+                        <option value="web">تصميم وتطوير مواقع</option>
+                        <option value="marketing">التسويق الرقمي</option>
+                        <option value="app">تطوير تطبيقات</option>
+                        <option value="consulting">استشارات أعمال</option>
+                        <option value="other">خدمة أخرى</option>
+                    </select>
+                    <textarea placeholder="اكتب رسالتك هنا..." required></textarea>
+                    <button type="submit" class="btn btn-primary">إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== التذييل ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="social-links">
+                <a href="#" aria-label="فيسبوك"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="تويتر"><i class="fab fa-twitter"></i></a>
+                <a href="#" aria-label="إنستغرام"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="لينكدإن"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" aria-label="يوتيوب"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>جميع الحقوق محفوظة &copy; 2026 <span>شركة تميز</span> - تصميم وتطوير احترافي</p>
+        </div>
+    </footer>
+
+    <!-- ===== جافا سكريبت ===== -->
+    <script>
+        // 1. تأثير التمرير على القائمة
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 80) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // 2. قائمة الجوال
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            this.classList.toggle('active');
+        });
+
+        // 3. إغلاق القائمة عند الضغط على رابط
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+
+        // 4. معالجة نموذج التواصل
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('✅ تم استلام رسالتك بنجاح! سنتواصل معك في أقرب وقت.');
+            this.reset();
+        });
+    </script>
+
+</body>
+</html>
